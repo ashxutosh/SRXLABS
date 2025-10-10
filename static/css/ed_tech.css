@@ -1,0 +1,92 @@
+/* your_app/static/css/style.css */
+body {
+    font-family: 'Inter', sans-serif;
+    scroll-behavior: smooth;
+    background-color: #000000;
+    color: #d1d5db; /* Tailwind's text-gray-300 */
+}
+.section-padding {
+    padding: 4rem 1rem;
+}
+@media (min-width: 768px) {
+    .section-padding {
+        padding: 6rem 2rem;
+    }
+}
+.nav-link {
+    color: #ffffff;
+    font-weight: 500;
+    transition: color 0.3s ease;
+    position: relative;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+}
+.nav-link:hover {
+    color: #f80b89;
+}
+.nav-link-active {
+    color: #f80b89;
+    font-weight: 600;
+}
+.nav-link-active:hover {
+    color: #f80b89;
+}
+.nav-link-active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: #f80b89;
+}
+.mobile-nav-link {
+    display: block;
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    transition: background-color 0.2s ease-in-out;
+}
+.mobile-nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+.form-input {
+    background-color: rgba(248, 11, 137, 0.05);
+    border: 1px solid rgba(248, 11, 137, 0.2);
+    color: #f8fafc;
+    border-radius: 0.5rem;
+    padding: 0.75rem 1rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+.form-input:focus {
+    outline: none;
+    border-color: #f80b89;
+    box-shadow: 0 0 0 2px rgba(248, 11, 137, 0.3);
+}
+.glass-effect {
+    background: rgba(248, 11, 137, 0.05);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(248, 11, 137, 0.2);
+    transition: all 0.3s ease;
+}
+.glass-effect:hover {
+     border-color: #f80b89;
+     box-shadow: 0 0 25px rgba(248, 11, 137, 0.2);
+}
+@keyframes typing {
+    from { width: 0; }
+    to { width: 100%; }
+}
+@keyframes blink {
+    50% { opacity: 0; }
+}
+.typewriter {
+    overflow: hidden;
+    white-space: nowrap;
+    animation: typing 2.5s steps(30, end) 1s forwards;
+}
+.cursor {
+    animation: blink 1s step-end infinite;
+}

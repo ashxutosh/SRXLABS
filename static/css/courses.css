@@ -1,0 +1,64 @@
+body {
+    font-family: 'Inter', sans-serif;
+    scroll-behavior: smooth;
+    background-color: #171d30;
+    color: #d1d5db; /* Tailwind's text-gray-300 */
+}
+.section-padding {
+    padding: 4rem 1rem;
+}
+@media (min-width: 768px) {
+    .section-padding {
+        padding: 6rem 2rem;
+    }
+}
+.nav-link {
+    color: #ffff; /* text-gray-300 */
+    font-weight: 500;
+    transition: color 0.3s ease;
+    position: relative;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+}
+
+.nav-link:hover {
+    color: #61dec6;
+}
+
+.nav-link-active {
+    color: #61dec6;
+    font-weight: 600;
+}
+
+.nav-link-active:hover {
+    color: #61dec6;
+}
+
+.nav-link-active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: #61dec6;
+}
+
+.mobile-nav-link {
+    display: block;
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    transition: background-color 0.2s ease-in-out;
+}
+.mobile-nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.course-card {
+    transition: all 0.3s ease;
+}
+.course-card:hover {
+    transform: translateY(-0.5rem);
+    box-shadow: 0 10px 15px -3px rgba(97, 222, 198, 0.1), 0 4px 6px -4px rgba(97, 222, 198, 0.1);
+    border-color: #61dec6;
+}

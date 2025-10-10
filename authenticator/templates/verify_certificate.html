@@ -1,0 +1,113 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificate Verification - SRXLABS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-dark': '#171d30',
+                        'brand-accent': '#61dec6',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="{% static 'css/careers.css' %}">
+</head>
+<body class="text-gray-300">
+
+    <!-- Header Section -->
+    <header class="bg-brand-dark/80 backdrop-blur-md sticky top-0 z-50 border-b border-gray-700">
+        <!-- ... Full header content ... -->
+    </header>
+
+    <main>
+        <section class="section-padding bg-gray-900/50 text-center">
+            <div class="container mx-auto px-4 lg:px-6">
+                <h1 class="text-4xl sm:text-5xl font-extrabold text-white">Certificate Verification</h1>
+                <p class="text-lg text-gray-400 mt-4 max-w-3xl mx-auto">Enter the unique Certificate ID to verify its authenticity.</p>
+            </div>
+        </section>
+
+        <section class="section-padding">
+            <div class="container mx-auto px-4 lg:px-6 max-w-2xl">
+                <!-- Search Form -->
+                <form method="POST" action="{% url 'verify_certificate' %}" class="mb-12">
+                    {% csrf_token %}
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <input type="text" name="certificate_id" placeholder="Enter Certificate ID" class="w-full px-4 py-3 rounded-lg bg-gray-800 border border-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-brand-accent" required>
+                        <button type="submit" class="bg-brand-accent text-brand-dark font-semibold px-8 py-3 rounded-lg hover:bg-opacity-80 transition-all duration-300 shadow-lg hover:shadow-brand-accent/40">
+                            Verify
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Results Section -->
+
+                {# Case 1: Search was performed and a certificate WAS found #}
+                {% if certificate %}
+                <div class="bg-gray-900/50 p-8 rounded-lg border border-brand-accent shadow-2xl">
+                    <div class="text-center mb-6">
+                        <svg class="w-16 h-16 mx-auto text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        <h2 class="text-2xl font-bold text-white mt-4">Certificate Verified</h2>
+                    </div>
+                    <div class="space-y-4 text-lg">
+                        <div class="flex justify-between border-b border-gray-700 py-3">
+                            <span class="font-semibold text-gray-400">Recipient Name:</span>
+                            <span class="font-bold text-white">{{ certificate.name }}</span>
+                        </div>
+                        <div class="flex justify-between border-b border-gray-700 py-3">
+                            <span class="font-semibold text-gray-400">Course Name:</span>
+                            <span class="font-bold text-white">{{ certificate.course_name }}</span>
+                        </div>
+                         <div class="flex justify-between border-b border-gray-700 py-3">
+                            <span class="font-semibold text-gray-400">Course Period:</span>
+                            <span class="font-bold text-white">{{ certificate.course_period }}</span>
+                        </div>
+                        <div class="flex justify-between border-b border-gray-700 py-3">
+                            <span class="font-semibold text-gray-400">Issue Date:</span>
+                            <span class="font-bold text-white">{{ certificate.issue_date|date:"F j, Y" }}</span>
+                        </div>
+                        <div class="flex justify-between pt-3">
+                            <span class="font-semibold text-gray-400">Certificate ID:</span>
+                            <span class="font-mono text-sm text-brand-accent break-all">{{ certificate.certificate_id }}</span>
+                        </div>
+                    </div>
+                </div>
+
+                {# Case 2: Search was performed but NO certificate was found #}
+                {% elif searched and not error_message %}
+                <div class="bg-gray-800/50 p-8 rounded-lg border border-gray-700 text-center">
+                    <h2 class="text-2xl font-bold text-white">No Certificate Available</h2>
+                    <p class="text-gray-400 mt-2">No certificate was found with the provided ID. Please check the ID and try again.</p>
+                </div>
+                {% endif %}
+
+                {# Case 3: An input error occurred (e.g., empty submission) #}
+                {% if error_message %}
+                <div class="bg-red-900/30 p-6 rounded-lg border border-red-500 text-center">
+                    <svg class="w-16 h-16 mx-auto text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    <h2 class="text-2xl font-bold text-white mt-4">Invalid Input</h2>
+                    <p class="text-red-300 mt-2">{{ error_message }}</p>
+                </div>
+                {% endif %}
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-gray-900/50 border-t border-gray-700">
+        <!-- ... Full footer content ... -->
+    </footer>
+
+    <script src="{% static 'js/careers.js' %}"></script>
+</body>
+</html>

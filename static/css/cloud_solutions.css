@@ -1,0 +1,102 @@
+   
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+            background-color: #000000;
+            color: #d1d5db; /* Tailwind's text-gray-300 */
+        }
+        .section-padding {
+            padding: 4rem 1rem;
+        }
+        @media (min-width: 768px) {
+            .section-padding {
+                padding: 6rem 2rem;
+            }
+        }
+        .nav-link {
+            color: #ffffff; /* text-gray-300 */
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
+        }
+
+        .nav-link:hover {
+            color: #1cffff;
+        }
+
+        .nav-link-active {
+            color: #1cffff;
+            font-weight: 600;
+        }
+        
+        .nav-link-active:hover {
+            color: #1cffff;
+        }
+
+        .nav-link-active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #1cffff;
+        }
+        
+        .mobile-nav-link {
+            display: block;
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            transition: background-color 0.2s ease-in-out;
+        }
+        .mobile-nav-link:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+        
+        .form-input {
+            background-color: rgba(28, 255, 255, 0.05);
+            border: 1px solid rgba(28, 255, 255, 0.2);
+            color: #f8fafc;
+            border-radius: 0.5rem;
+            padding: 0.75rem 1rem;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: #1cffff;
+            box-shadow: 0 0 0 2px rgba(28, 255, 255, 0.3);
+        }
+        
+        .glass-effect {
+            background: rgba(28, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(28, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .glass-effect:hover {
+             border-color: #1cffff;
+             box-shadow: 0 0 25px rgba(28, 255, 255, 0.2);
+        }
+
+        /* Animated SVG Styles */
+        @keyframes data-flow {
+            to { stroke-dashoffset: 1000; }
+        }
+        .flow-line {
+            stroke-dasharray: 5 5;
+            animation: data-flow 40s linear infinite;
+        }
+        @keyframes pulse-node {
+             0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+        .node {
+            animation: pulse-node 2s infinite ease-in-out;
+        }
+    
